@@ -77,15 +77,21 @@ Multiple revisions exist historically (0.20 Pre.7 through R9, Shinobi/Kamui sour
 |-----------|------------|---------------|
 | SH-4 | [`hardware/sh4.md`](hardware/sh4.md) | `files/sh4/*` |
 | HOLLY / PowerVR2 | [`hardware/holly.md`](hardware/holly.md) | `files/powervr/*`, official outline |
+| HACC (Holly ACC2 shaders) | [`hardware/hacc.md`](hardware/hacc.md) | upstream [JiltedValkyrie/HACC](https://github.com/JiltedValkyrie/HACC); not vendored |
 | AICA | [`hardware/aica.md`](hardware/aica.md) | `files/aica/*` |
 | GD-ROM | [`hardware/gdrom.md`](hardware/gdrom.md) | `files/gdrom/*` |
 | Maple | [`hardware/maple.md`](hardware/maple.md) | `files/maple/*` |
 | Memory map | [`hardware/memory.md`](hardware/memory.md) | official + `files/mcpp/memory.html` |
+| Repair / maintenance notes | [`hardware/repair.md`](hardware/repair.md) | community Japanese and French articles (linked, not copied) |
 
 ## Software & Development
 
-- Official Katana materials: storage Kochise `SDK/`
+- Official Katana materials: storage Kochise `SDK/`; index [`official/sdk.md`](official/sdk.md)
 - Homebrew: see [`software/kos.md`](software/kos.md) (KallistiOS is living upstream; not vendored)
+- SH4ZAM: [`software/sh4zam.md`](software/sh4zam.md)
+- SH4DER-PVR: [`software/sh4der-pvr.md`](software/sh4der-pvr.md)
+- dcsplat: [`software/dcsplat.md`](software/dcsplat.md)
+- AVcast: [`software/avcast.md`](software/avcast.md)
 
 ## Reverse Engineering
 
@@ -94,6 +100,8 @@ See [`reverse-engineering/quirks.md`](reverse-engineering/quirks.md) and offline
 ## Tools
 
 - Emulators for RE validation: [`tools/emulators.md`](tools/emulators.md)
+- KallistiOS toolchain notes (macOS 27 / Apple Silicon): [`tools/toolchain.md`](tools/toolchain.md)
+- BBA dcload-ip development workflow: [`tools/bba-dcload.md`](tools/bba-dcload.md)
 
 ## Service manuals and VA0 schematics
 
@@ -109,6 +117,8 @@ The EU manual covers disassembly, VA1 schematics, IC pinouts, and parts lists. I
 
 Early VA0 boards (circled 0 on the bottom sticker, heat-pipe cooler) take a 5 V BIOS flash. VA1 and VA2.1 boards take a 3.3 V flash. That distinction is repair practice from the archived mmmonkey region-free BIOS notes, not a line in the 022-EU scan. No separate public Japanese service-manual PDF turned up on this pass. The Internet Archive item `dreamcast-service-manual` is a 7.2 GB rar and was left unpacked.
 
+Community repair measurements that are **not** in the 022-EU scan are summarized in [`hardware/repair.md`](hardware/repair.md): Japanese disc-holder height (~1.1 mm), spindle/sled motor resistances, F1 fuse, backup-battery warning, a Japanese controller-board log (ML2032, 47 µF), French Metagames lid-switch reboot notes, and a VA1 BIOS dump CRC. The Japanese guide gives a **0.39 Ω** F1 fuse resistor; the French Metagames article gives **4.7 or 5.1 Ω** for the resistor beside the ribbon cable. Those published values are recorded separately and are not merged.
+
 ## Kochise manuals not in the first harvest
 
 Official Sega Word/PDF docs copied out of the on-disk Kochise tree (`/mnt/storage/models/archive/docs-mirrors/Kochise-dreamcast-docs`). The multi-gigabyte `SDK/` tree and KOS source stay on disk only.
@@ -117,7 +127,7 @@ Official Sega Word/PDF docs copied out of the on-disk Kochise tree (`/mnt/storag
 |-----|------------|
 | Peripherals (gun, keyboards, Dreameye, mouse, mic, vibration, fishing, Maple, Ft0–Ft11) | [`files/kochise/CONTROLR/DOCS/`](files/kochise/CONTROLR/DOCS/) |
 | GD-ROM format / CD interface (Word) | [`files/kochise/GDROM/DOCS/`](files/kochise/GDROM/DOCS/) |
-| Broadband adapter + RTL8139 | [`files/kochise/LAN/DOCS/`](files/kochise/LAN/DOCS/) |
+| Broadband adapter + RTL8139 | [`files/kochise/LAN/DOCS/`](files/kochise/LAN/DOCS/) — development workflow over BBA: [`tools/bba-dcload.md`](tools/bba-dcload.md) |
 | Modem chipset datasheets | [`files/kochise/MODEM/DOCS/`](files/kochise/MODEM/DOCS/) |
 | Holly interrupt note, Kamui, TA / PowerVR register notes | [`files/kochise/POWERVR/DOCS/`](files/kochise/POWERVR/DOCS/) |
 | SH7750 hardware manual (`e602124`), `sh7750h`, `e602156` (ADE-602-156D Rev. 5.0, 2001-04-19), SH-4 limit note | [`files/kochise/CPU/DOCS/`](files/kochise/CPU/DOCS/) |
@@ -128,6 +138,6 @@ Official Sega Word/PDF docs copied out of the on-disk Kochise tree (`/mnt/storag
 
 ## Coverage Note
 
-This repository keeps **offline PDFs and HTML** for the core official and community manuals. Large SDK dumps stay on local storage only. Markdown under `hardware/`, `software/`, `tools/`, and `reverse-engineering/` summarizes and indexes the local files.
+This repository keeps **offline PDFs and HTML** for the core official and community manuals. Large SDK dumps stay on local storage only. Markdown under `hardware/`, `software/`, `tools/`, and `reverse-engineering/` summarizes and indexes the local files. Third-party GitHub libraries (HACC, SH4ZAM, SH4DER-PVR, dcsplat, AVcast, Audio Lab, MaplePad) are summarized and linked, not vendored.
 
-Last updated: 2026-10-12 — EU service manual, VA0 schematics, Kochise peripheral docs, the 2006 SH-4 software manual, and the SH7750 errata. SH7750R-only, SH7751-only, SH-4A, and SH-5 sheets stay on the Kochise disk.
+Last updated: 2026-12-27 — HACC, SH4DER-PVR, SH4ZAM, dcsplat, AVcast, Audio Lab, MaplePad v2.0, hardware quirks, Japanese/French repair notes, macOS 27 KallistiOS setup, and the BBA dcload-ip workflow. SH7750R-only, SH7751-only, SH-4A, and SH-5 sheets stay on the Kochise disk.
